@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+out/
+build/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+/resume data/
+# GitHub rejects regular Git objects larger than 100 MB.
+/public/projects/olivia/gallery/video-01.mp4
