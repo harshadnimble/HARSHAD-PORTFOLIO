@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   domAnimation,
@@ -239,6 +240,16 @@ function WhyWorkWithMe() {
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="mt-16 flex justify-center md:mt-[10vh]">
+          <Link
+            href="/portfolio"
+            className="group inline-flex min-h-20 items-center gap-5 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-10 py-5 font-display text-2xl font-medium text-white shadow-[0_12px_40px_rgba(230,50,16,0.2)] transition duration-300 hover:scale-[0.98] hover:shadow-[0_16px_48px_rgba(230,50,16,0.35)] active:scale-95 sm:px-14 sm:text-3xl md:min-h-24 md:gap-7 md:px-16 md:text-4xl"
+          >
+            View Portfolio
+            <ArrowUpRight className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 md:h-9 md:w-9" strokeWidth={1.5} />
+          </Link>
         </div>
       </div>
     </section>
