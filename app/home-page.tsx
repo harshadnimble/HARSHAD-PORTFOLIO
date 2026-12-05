@@ -3,6 +3,17 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { profile, education } from "./lib/profile";
 import FanGallery from "@/components/ui/fan-gallery";
+import KineticGrid from "@/components/ui/kinetic-grid";
+import LogoCloudSwap from "@/components/ui/logo-clouds";
+
+const collaboratorLogos = [
+  { id: "sharpsell", name: "Sharpsell.ai", icon: <span className="font-display text-lg font-bold tracking-tight sm:text-xl">Sharpsell<span className="text-[#c2f22e]">.ai</span></span> },
+  { id: "lirante", name: "Lirante", icon: <span className="font-display text-xl font-semibold italic tracking-tight sm:text-2xl">Lirante</span> },
+  { id: "sugee", name: "Sugee", icon: <span className="font-display text-2xl font-bold tracking-[-.06em] sm:text-3xl">sugee</span> },
+  { id: "connplex", name: "Connplex", icon: <span className="font-display text-lg font-extrabold uppercase tracking-[.08em] sm:text-xl">CONNPLEX</span> },
+  { id: "cinetrade", name: "Cinetrade", icon: <span className="font-display text-lg font-medium tracking-tight sm:text-xl">cine<span className="font-bold">trade</span></span> },
+  { id: "earthy", name: "Earthy Staples", icon: <span className="font-display text-lg font-semibold tracking-tight sm:text-xl">earthy<span className="ml-1 text-[#c2f22e]">staples</span></span> },
+];
 
 const projects = [
   { label: "Acelabs", tags: ["Skincare", "Campaign"], src: "/projects/acelabs/radiant-ritual.jpg", href: "/portfolio/acelabs" },
@@ -29,7 +40,8 @@ const strengths = [
 
 export default function HomePage() {
   return (
-    <main className="overflow-hidden bg-[#050605] text-white">
+    <KineticGrid globalColor="lime">
+    <main className="relative z-10 overflow-hidden bg-transparent text-white">
       <header className="relative z-20 px-4 pt-5 sm:px-8 sm:pt-7">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-[1480px] items-center justify-between rounded-full border border-white/35 bg-[#151515]/95 p-1.5 text-xs backdrop-blur-md sm:px-2 sm:py-2 sm:text-sm">
           <Link href="#home" className="rounded-full bg-[#c2f22e] px-5 py-3 font-semibold text-black sm:px-7">Home</Link>
@@ -97,7 +109,11 @@ export default function HomePage() {
 
       <div id="work"><FanGallery title={<>Selected work,<br />made with intention</>} cards={projects} interval={4200} /></div>
 
-      <section className="overflow-hidden py-12 sm:py-16"><div className="mx-auto max-w-5xl px-5 text-center sm:px-10"><p className="text-xs uppercase tracking-[.25em] text-white/45">Good work comes from good collaboration</p><h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">Ideas become <span className="text-[#c2f22e]">experiences.</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">A few of the teams and brands I&apos;ve partnered with across identity, campaigns, and digital design.</p></div><div className="mt-10 border-y border-white/10 bg-[#111] py-6"><div className="flex min-w-max animate-marquee items-center gap-12 px-6 font-display text-lg font-semibold text-white/70 sm:gap-20 sm:text-2xl">{["Sharpsell.ai","Filter Coffee Co.","Sugee","Connplex","Earthy Staples","Acelabs","Bharti Jewellers","Sharpsell.ai","Filter Coffee Co.","Sugee","Connplex","Earthy Staples","Acelabs","Bharti Jewellers"].map((name,index)=><span key={`${name}-${index}`} className="flex items-center gap-12 sm:gap-20"><span>{name}</span><i className="size-2 rounded-full bg-[#c2f22e]"/></span>)}</div></div></section>
+      <LogoCloudSwap
+        logos={collaboratorLogos}
+        title="Good work is built together."
+        subtitle="A few teams and brands I’ve partnered with across identity, campaigns, and digital design."
+      />
 
       <section id="contact" className="px-5 py-20 sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto max-w-5xl text-center"><p className="text-xs uppercase tracking-[.25em] text-white/45">Have a project in mind?</p><h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-6xl">Let&apos;s make something <span className="text-[#c2f22e]">meaningful.</span></h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/60 sm:text-base">Tell me what you&apos;re working on. I&apos;d love to hear about it.</p><a href="mailto:harshadnimble@gmail.com" className="mx-auto mt-8 inline-flex items-center gap-5 rounded-full border border-white/35 p-1.5 pl-5 text-sm transition-colors hover:border-[#c2f22e] sm:pl-7">harshadnimble@gmail.com<span className="grid size-11 place-items-center rounded-full bg-[#c2f22e] text-black"><ArrowUpRight size={19}/></span></a></div></section>
 
@@ -105,5 +121,6 @@ export default function HomePage() {
 
       <footer className="mx-4 mb-4 mt-14 rounded-[26px] border border-white/10 bg-[#171717] px-6 py-8 sm:mx-8 sm:px-10 sm:py-10 lg:mx-12 lg:px-14"><div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center"><h2 className="font-display text-3xl font-bold sm:text-4xl">Let&apos;s connect <span className="text-[#c2f22e]">there.</span></h2><a href="mailto:harshadnimble@gmail.com" className="inline-flex w-fit items-center gap-3 rounded-full bg-[#c2f22e] px-6 py-3 text-sm font-semibold text-black">Hire me <ArrowUpRight size={16}/></a></div><div className="mt-8 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4"><div className="lg:col-span-2"><Link href="#home" className="flex items-center gap-2 font-bold"><span className="grid size-7 place-items-center rounded-full bg-[#c2f22e] text-xs text-black">HN</span> HARSHAD NIMBLE</Link><p className="mt-4 max-w-sm text-xs leading-6 text-white/55">Independent visual designer creating thoughtful brand systems and digital experiences.</p><div className="mt-4 flex gap-4 text-xs text-white/65"><a href={profile.behance} target="_blank" rel="noreferrer" className="hover:text-[#c2f22e]">Behance ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#c2f22e]">LinkedIn ↗</a></div></div><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#c2f22e]">Explore</p><div className="mt-4 flex flex-col gap-3 text-xs text-white/65"><Link href="#about" className="hover:text-white">About</Link><Link href="#experience" className="hover:text-white">Experience</Link><Link href="/portfolio" className="hover:text-white">Portfolio</Link></div></div><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#c2f22e]">Get in touch</p><a href="mailto:harshadnimble@gmail.com" className="mt-4 inline-block text-xs text-white/65 hover:text-white">harshadnimble@gmail.com</a></div></div><div className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-[10px] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} Harshad Nimble</span><span>Visual Designer · Mumbai, India</span></div></footer>
     </main>
+    </KineticGrid>
   );
 }

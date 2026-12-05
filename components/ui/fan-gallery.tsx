@@ -169,7 +169,7 @@ export function FanGallery({
   if (!count) return null;
 
   return (
-    <section className={["w-full overflow-hidden bg-[#050605] py-16 text-white sm:py-20 md:py-28", className].filter(Boolean).join(" ")}>
+    <section className={["w-full overflow-hidden bg-transparent py-16 text-white sm:py-20 md:py-28", className].filter(Boolean).join(" ")}>
       <h2 className="mx-auto max-w-[18ch] px-6 text-center font-display text-[clamp(2.25rem,4.4vw,4rem)] font-semibold leading-[1.08] tracking-tight">
         {title}
       </h2>
