@@ -15,7 +15,7 @@ import {
 import { ArrowUpRight, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const GRADIENT = "from-[#F16B0D] to-[#E61416]";
+const GRADIENT = "from-[#C2F22E] to-[#A6D91D]";
 
 const experience = [
   {
@@ -179,12 +179,12 @@ function GradientCircleFill({ open }: { open?: boolean }) {
 
 function ArrowBadge() {
   return (
-    <span className="relative z-10 flex h-[3vw] w-[3vw] max-[1025px]:h-[7vw] max-[1025px]:w-[7vw] max-md:h-[9vw] max-md:w-[9vw] shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30">
+    <span className="relative z-10 flex h-[3vw] w-[3vw] max-[1025px]:h-[7vw] max-[1025px]:w-[7vw] max-md:h-[9vw] max-md:w-[9vw] shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 transition-colors group-hover:border-black/30">
       <span className="transition-transform duration-300 ease-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%]">
-        <ArrowUpRight className="h-4 w-4 text-white" />
+        <ArrowUpRight className="h-4 w-4 text-white transition-colors group-hover:text-black" />
       </span>
       <span className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
-        <ArrowUpRight className="h-4 w-4 text-white" />
+        <ArrowUpRight className="h-4 w-4 text-white transition-colors group-hover:text-black" />
       </span>
     </span>
   );
@@ -192,7 +192,7 @@ function ArrowBadge() {
 
 function SelectedWork() {
   return (
-    <section id="selected-work" className="relative bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-5 py-14 text-white sm:px-8 sm:py-16 md:px-10 md:py-20">
+    <section id="selected-work" className="relative bg-black px-5 py-14 text-white sm:px-8 sm:py-16 md:px-10 md:py-20">
       <div className="mx-auto max-w-[1800px]">
         <h2 className="mb-10 font-display text-2xl font-semibold uppercase tracking-wide sm:mb-12 sm:text-3xl">Experience</h2>
         <div className="relative">
@@ -203,10 +203,10 @@ function SelectedWork() {
                 <span aria-hidden="true" className={`z-10 mt-1 h-3 w-3 rounded-full border border-white ${index === 0 ? "bg-white" : "bg-transparent"}`} />
                 <div className="min-w-0 md:col-start-2">
                   <h3 className="font-display text-base font-semibold uppercase leading-tight sm:text-lg">{role.company}</h3>
-                  <p className="mt-1 text-xs text-white/90 sm:text-sm">({role.title})</p>
-                  <p className="mt-1 text-xs text-white/90 sm:text-sm">{role.location} / {role.period}</p>
+                  <p className="mt-1 text-xs text-white/75 sm:text-sm">({role.title})</p>
+                  <p className="mt-1 text-xs text-white/75 sm:text-sm">{role.location} / {role.period}</p>
                 </div>
-                <p className="col-start-2 mt-3 max-w-3xl text-sm leading-relaxed text-white/90 sm:text-base md:col-start-3 md:mt-0 md:text-lg">{role.description}</p>
+                <p className="col-start-2 mt-3 max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base md:col-start-3 md:mt-0 md:text-lg">{role.description}</p>
               </article>
             ))}
           </div>
@@ -218,15 +218,15 @@ function SelectedWork() {
 
 function WhyWorkWithMe() {
   return (
-    <section id="work-with-me" className="relative isolate min-h-screen overflow-hidden bg-[#070707] px-6 pb-16 text-white sm:px-10 md:pb-20">
+    <section id="work-with-me" className="relative isolate min-h-screen overflow-hidden bg-black px-6 pb-16 text-white sm:px-10 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-r from-[#F16B0D] to-[#E61416] [mask-image:linear-gradient(to_bottom,#000_0%,transparent_100%)] md:h-64"
+        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-r from-[#C2F22E] to-[#A6D91D] [mask-image:linear-gradient(to_bottom,#000_0%,transparent_100%)] md:h-64"
       />
       <div className="relative mx-auto max-w-[1800px] pt-56 md:pt-72">
         <Reveal className="text-center">
           <h2 className="whitespace-nowrap font-normal leading-[1.05] text-3xl sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">Why Work With Me?</h2>
-          <p className="mt-8 text-base text-white/90 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
+          <p className="mt-8 text-base text-white/75 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
         </Reveal>
 
         <div className="mt-14 grid gap-12 sm:grid-cols-3 sm:gap-8 md:mt-[16vh] md:gap-[4.5vw]">
@@ -234,9 +234,9 @@ function WhyWorkWithMe() {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={index * 0.08} className="flex flex-col">
-                <Icon className="h-11 w-11 text-[#E8620F]" strokeWidth={1.5} />
+                <Icon className="h-11 w-11 text-[#C2F22E]" strokeWidth={1.5} />
                 <h3 className="mt-12 font-display text-2xl font-normal sm:text-3xl md:mt-14 md:text-[2rem]">{item.title}</h3>
-                <p className="mt-6 flex-1 text-base leading-relaxed text-white/85 md:mt-10 md:text-xl">{item.detail}</p>
+                <p className="mt-6 flex-1 text-base leading-relaxed text-white/75 md:mt-10 md:text-xl">{item.detail}</p>
               </Reveal>
             );
           })}
@@ -245,7 +245,7 @@ function WhyWorkWithMe() {
         <div className="mt-16 flex justify-center md:mt-[10vh]">
           <Link
             href="/portfolio"
-            className="group inline-flex min-h-20 items-center gap-5 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-10 py-5 font-display text-2xl font-medium text-white shadow-[0_12px_40px_rgba(230,50,16,0.2)] transition duration-300 hover:scale-[0.98] hover:shadow-[0_16px_48px_rgba(230,50,16,0.35)] active:scale-95 sm:px-14 sm:text-3xl md:min-h-24 md:gap-7 md:px-16 md:text-4xl"
+            className="group inline-flex min-h-20 items-center gap-5 rounded-full bg-gradient-to-r from-[#C2F22E] to-[#A6D91D] px-10 py-5 font-display text-2xl font-medium text-[#111111] shadow-[0_12px_40px_rgba(194,242,46,0.16)] transition duration-300 hover:scale-[0.98] hover:shadow-[0_16px_48px_rgba(194,242,46,0.28)] active:scale-95 sm:px-14 sm:text-3xl md:min-h-24 md:gap-7 md:px-16 md:text-4xl"
           >
             View Portfolio
             <ArrowUpRight className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 md:h-9 md:w-9" strokeWidth={1.5} />
@@ -262,7 +262,7 @@ function Services() {
   const x = useTransform(scrollYProgress, [0, 1], ["80vw", "-90%"]);
 
   return (
-    <section ref={sectionRef} id="services" className="relative h-[260vh] bg-[#070707] text-white">
+    <section ref={sectionRef} id="services" className="relative h-[260vh] bg-black text-white">
       <div className="px-6 pt-[9vw] sm:px-10 md:pt-[9vw]">
         <div className="mx-auto max-w-6xl">
           <Reveal>
@@ -284,18 +284,18 @@ function Services() {
               <a
                 key={service.title}
                 href="#"
-                className="group relative flex h-[60vh] min-h-[26rem] w-[82vw] max-w-[33rem] shrink-0 flex-col justify-between overflow-hidden rounded-[1rem] border border-white/20 bg-[#161616] p-7 sm:w-[60vw] sm:p-8 md:w-[42vw] md:p-9 xl:w-[27vw] xl:p-10"
+                className="group relative flex h-[60vh] min-h-[26rem] w-[82vw] max-w-[33rem] shrink-0 flex-col justify-between overflow-hidden rounded-[1rem] border border-white/20 bg-black p-7 sm:w-[60vw] sm:p-8 md:w-[42vw] md:p-9 xl:w-[27vw] xl:p-10"
               >
                 <div className={`radial-mask-bg-fill absolute inset-0 bg-gradient-to-r ${GRADIENT}`} />
                 <div className="relative flex justify-end">
                   <ArrowBadge />
                 </div>
                 <div className="relative">
-                  <h3 className="font-display text-[clamp(1.75rem,2.6vw,3rem)] font-normal">{service.title}</h3>
+                  <h3 className="font-display text-[clamp(1.75rem,2.6vw,3rem)] font-normal transition-colors group-hover:text-black">{service.title}</h3>
                   <ul className="mt-5 space-y-4">
                     {service.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-center gap-3 text-[clamp(1rem,1.3vw,1.5rem)] text-white">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <li key={bullet} className="flex items-center gap-3 text-[clamp(1rem,1.3vw,1.5rem)] text-white transition-colors group-hover:text-black">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2F22E] group-hover:bg-black" />
                         {bullet}
                       </li>
                     ))}
@@ -314,7 +314,7 @@ function Awards() {
   return (
     <section
       id="awards"
-      className="relative bg-[#070707] px-[4vw] py-24 text-white md:py-28"
+      className="relative bg-black px-[4vw] py-24 text-white md:py-28"
     >
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
@@ -328,7 +328,7 @@ function Awards() {
             <div key={item.name}>
               <Reveal delay={index * 0.05} className="py-8">
                 <h3 className="font-display text-2xl font-normal sm:text-3xl">{item.name}</h3>
-                <p className="mt-4 text-base tracking-wide text-white/30 sm:text-xl">{item.issuer}</p>
+                <p className="mt-4 text-base tracking-wide text-white/50 sm:text-xl">{item.issuer}</p>
               </Reveal>
               <span className="relative block h-px w-full bg-transparent">
                 <DrawLine className="absolute inset-0 h-px bg-white/30" />
@@ -376,7 +376,7 @@ function TrustedBy() {
   const gridFilter = useMotionTemplate`blur(${gridBlur}px)`;
 
   return (
-    <section ref={sectionRef} id="clients" className="relative h-[180vh] bg-[#070707] text-center text-white">
+    <section ref={sectionRef} id="clients" className="relative h-[180vh] bg-black text-center text-white">
       <div className="sticky top-0 flex h-screen w-full items-center justify-center">
         <m.div style={{ opacity: headingOpacity }} className="relative z-20 w-3/5 max-lg:w-4/5">
           <h3 className="text-[8vw] leading-[1.15] text-white sm:text-[5.5vw] md:text-[4vw]">
@@ -402,7 +402,7 @@ function Testimonials() {
   const initials = (name: string) => name.split(" ").map((word) => word[0]).join("");
 
   return (
-    <section id="testimonials" className="bg-[#070707] px-6 py-24 text-white sm:px-10 md:py-32">
+    <section id="testimonials" className="bg-black px-6 py-24 text-white sm:px-10 md:py-32">
       <div className="mx-auto max-w-4xl">
         <Reveal>
           <h2 className="text-center text-[9vw] font-normal leading-tight sm:text-[5.2vw] md:text-[4vw]">
@@ -440,11 +440,11 @@ function Testimonials() {
                 onClick={() => setActive(index)}
                 className={`-ml-[0.6vw] flex h-[5vw] w-[5vw] max-w-16 max-h-16 min-h-11 min-w-11 items-center justify-center rounded-full p-[0.3vw] font-display text-sm font-medium transition-all duration-300 ${
                   index === active
-                    ? `bg-gradient-to-r ${GRADIENT} text-white opacity-100`
+                    ? `bg-gradient-to-r ${GRADIENT} text-[#111111] opacity-100`
                     : "bg-white/10 text-white/60 opacity-60 hover:opacity-100"
                 }`}
               >
-                <span className="flex h-full w-full items-center justify-center rounded-full bg-[#070707]">
+                <span className="flex h-full w-full items-center justify-center rounded-full bg-black">
                   {initials(t.name)}
                 </span>
               </button>
@@ -456,7 +456,7 @@ function Testimonials() {
               type="button"
               aria-label="Previous testimonial"
               onClick={() => setActive((active - 1 + testimonials.length) % testimonials.length)}
-              className="group relative flex size-12 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/80 transition-colors hover:text-white"
+              className="group relative flex size-12 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/75 transition-colors hover:text-white"
             >
               <GradientCircleFill />
               <ChevronLeft className="relative z-10 h-4 w-4" />
@@ -465,7 +465,7 @@ function Testimonials() {
               type="button"
               aria-label="Next testimonial"
               onClick={() => setActive((active + 1) % testimonials.length)}
-              className="group relative flex size-12 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/80 transition-colors hover:text-white"
+              className="group relative flex size-12 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/75 transition-colors hover:text-white"
             >
               <GradientCircleFill />
               <ChevronRight className="relative z-10 h-4 w-4" />
@@ -481,7 +481,7 @@ function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="bg-[#070707] px-[6vw] py-20 text-white md:py-24">
+    <section id="faq" className="bg-black px-[6vw] py-20 text-white md:py-24">
       <div className="mx-auto max-w-[1536px]">
         <Reveal>
           <h2 className="text-center text-[clamp(3rem,5.5vw,7rem)] font-normal leading-[1.08]">Frequently Asked Questions</h2>
@@ -492,7 +492,7 @@ function FAQ() {
             const isOpen = open === index;
 
             return (
-              <div key={question} className="border-b border-white/15 py-7 sm:py-8">
+              <div key={question} className="border-b border-black/15 py-7 sm:py-8">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : index)}
@@ -501,7 +501,7 @@ function FAQ() {
                   className="group flex w-full items-center justify-between gap-6 text-left"
                 >
                   <span className="text-lg font-normal sm:text-xl md:text-[1.75rem]">{question}</span>
-                  <span className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 sm:size-14">
+                  <span className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/20 sm:size-14">
                     <GradientCircleFill open={isOpen} />
                     <span className="relative z-10 h-[2px] w-4 rounded-full bg-white" />
                     <span
@@ -522,7 +522,7 @@ function FAQ() {
                       transition={{ duration: 0.35, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[68rem] pt-4 pr-10 text-base leading-[1.65] text-white/80 sm:pt-5 sm:text-lg md:text-[1.4rem]">{answer}</p>
+                      <p className="max-w-[68rem] pt-4 pr-10 text-base leading-[1.65] text-white/75 sm:pt-5 sm:text-lg md:text-[1.4rem]">{answer}</p>
                     </m.div>
                   )}
                 </AnimatePresence>
@@ -547,14 +547,14 @@ function ContactFooter() {
   }, []);
 
   return (
-    <footer id="portfolio-contact" className="relative overflow-hidden bg-[#070707] px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
+    <footer id="portfolio-contact" className="relative overflow-hidden bg-black px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(241,107,13,0.25),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(194,242,46,0.16),transparent_70%)]"
       />
       <div className="relative mx-auto max-w-5xl">
         <Reveal>
-          <div className="flex flex-col gap-10 rounded-[2.5rem] border border-white/30 bg-black/5 px-8 py-12 backdrop-blur-2xl sm:px-12 sm:py-16">
+          <div className="flex flex-col gap-10 rounded-[2.5rem] border border-white/30 bg-white/5 px-8 py-12 backdrop-blur-2xl sm:px-12 sm:py-16">
             <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
               <p className="font-display text-lg font-medium sm:text-xl">Harshad Nimble</p>
               <div className="flex flex-col items-start gap-6 sm:items-end">
@@ -563,16 +563,16 @@ function ContactFooter() {
                 </p>
                 <a
                   href="mailto:harshadnimble@gmail.com"
-                  className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-medium text-[#111111] transition-transform hover:scale-[1.03]"
+                  className="inline-flex w-fit items-center gap-3 rounded-full bg-[#C2F22E] px-6 py-4 text-sm font-medium text-[#111111] transition-transform hover:scale-[1.03]"
                 >
                   Get in Touch <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-8 border-t border-white/15 pt-10 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-8 border-t border-black/15 pt-10 sm:flex-row sm:items-end">
               <div>
-                <h6 className="text-xs font-semibold uppercase tracking-[0.22em] text-white/80">Reach out</h6>
+                <h6 className="text-xs font-semibold uppercase tracking-[0.22em] text-white/75">Reach out</h6>
                 <a
                   href="mailto:harshadnimble@gmail.com"
                   className="under-multi-parent mt-3 inline-block text-lg text-white"
@@ -589,7 +589,7 @@ function ContactFooter() {
                       rel="noreferrer"
                       className="relative block overflow-hidden rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm transition-transform duration-300 group-hover:scale-95"
                     >
-                      <span className="relative z-10 transition-colors duration-300 group-hover:text-[#070707]">{social.label}</span>
+                      <span className="relative z-10 transition-colors duration-300 group-hover:text-white">{social.label}</span>
                       <span className="absolute inset-0 z-0 origin-center scale-0 rounded-full bg-white transition-transform duration-300 ease-in-out group-hover:scale-100" />
                     </a>
                   </li>
@@ -611,7 +611,7 @@ function ContactFooter() {
 export default function PortfolioTwoSections() {
   return (
     <LazyMotion features={domAnimation}>
-      <div className="bg-[#070707] text-white">
+      <div className="bg-black text-white">
         <SelectedWork />
         <WhyWorkWithMe />
         <Services />

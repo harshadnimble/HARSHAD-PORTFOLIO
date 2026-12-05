@@ -1823,11 +1823,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
-  --color-ea-paper: #efe9df;
+  --color-ea-page: #050605;
+  --color-ea-accent: #b8e632;
+  --color-ea-ink: #f7f7f4;
+  --color-ea-muted: #aaa;
+  --color-ea-paper: #fff;
 
   --font-ea-display: var(--font-poppins, 'Poppins'), ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: var(--font-poppins, 'Poppins'), ui-sans-serif, system-ui, sans-serif;
