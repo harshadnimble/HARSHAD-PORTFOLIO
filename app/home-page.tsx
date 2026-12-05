@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { profile, education } from "./lib/profile";
+import FanGallery from "@/components/ui/fan-gallery";
 
 const projects = [
-  { title: "Acelabs", type: "Skincare campaign", image: "/projects/acelabs/radiant-ritual.jpg", href: "/portfolio/acelabs", tone: "bg-[#d8f0bb]" },
-  { title: "Connplex", type: "Cinema brand campaign", image: "/projects/connplex/gallery/image-01.jpg", href: "/portfolio/connplex", tone: "bg-[#e8d7c8]" },
-  { title: "Earthy Staples", type: "Food & lifestyle", image: "/projects/earthy-staples/gallery/image-01.jpg", href: "/portfolio/earthy-staples", tone: "bg-[#d6c6a2]" },
-  { title: "7 Aces", type: "Sports campaign", image: "/projects/7-aces/gallery/image-01.jpg", href: "/portfolio/7-aces", tone: "bg-[#c7d6e7]" },
+  { label: "Acelabs", tags: ["Skincare", "Campaign"], src: "/projects/acelabs/radiant-ritual.jpg", href: "/portfolio/acelabs" },
+  { label: "Connplex", tags: ["Cinema", "Brand campaign"], src: "/projects/connplex/gallery/image-01.jpg", href: "/portfolio/connplex" },
+  { label: "Earthy Staples", tags: ["Food", "Campaign"], src: "/projects/earthy-staples/gallery/image-01.jpg", href: "/portfolio/earthy-staples" },
+  { label: "7 Aces", tags: ["Sport", "Campaign"], src: "/projects/7-aces/gallery/image-01.jpg", href: "/portfolio/7-aces" },
+  { label: "Bharti Jewellers", tags: ["Jewellery", "Campaign"], src: "/projects/bharti-jewellers/gallery/image-02.jpg", href: "/portfolio/bharti-jewellers" },
+  { label: "Khelo Fantasy Live", tags: ["Fantasy sport", "Digital"], src: "/projects/khelo-fantasy/gallery/image-01.jpg", href: "/portfolio/khelo-fantasy" },
+  { label: "Just In Time", tags: ["Watches", "Campaign"], src: "/projects/just-in-time/c1/justintime.watches_1642601239_2754661308071057208_2535601422.jpg", href: "/portfolio/just-in-time" },
 ];
 
 const experience = [
@@ -91,16 +95,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-16"><p className="text-xs uppercase tracking-[.24em] text-[#c2f22e]">A thoughtful design partner</p><h2 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-6xl">Why work<br/>with <span className="text-[#c2f22e]">me?</span></h2><p className="mt-5 max-w-lg text-sm leading-7 text-white/60 sm:text-base">I bring a considered point of view, a collaborative process, and the range to make a brand feel consistent wherever people meet it.</p><div className="mt-8 grid gap-5 sm:grid-cols-3">{strengths.map(([number, title, detail])=><div key={number} className="border-t border-white/20 pt-4"><span className="text-xs text-[#c2f22e]">{number}</span><h3 className="mt-2 font-semibold">{title}</h3><p className="mt-2 text-xs leading-relaxed text-white/55">{detail}</p></div>)}</div></div>
       </div></section>
 
-      <section id="work" className="relative px-5 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_85%,rgba(81,112,35,.16),transparent_60%)]" />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10"><div><p className="text-xs uppercase tracking-[.25em] text-white/45">Selected projects</p><h2 className="mt-3 max-w-xl font-display text-3xl font-bold leading-tight sm:text-5xl">Let&apos;s look at my <span className="text-[#c2f22e]">work.</span></h2></div><Link href="/portfolio" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#c2f22e] px-5 py-3 text-xs font-semibold text-black transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-sm">See all <ArrowUpRight size={15}/></Link></div>
-          <div className="grid gap-4 sm:grid-cols-2">{projects.map((project, index)=><Link key={project.title} href={project.href} className="group relative block overflow-hidden rounded-[20px] border border-white/10 bg-[#151515]">
-            <div className={`relative aspect-[1.5] overflow-hidden ${project.tone}`}><Image src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"/><span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/60 bg-black/20 text-white backdrop-blur-sm transition-colors group-hover:bg-[#c2f22e] group-hover:text-black"><ArrowUpRight size={18}/></span><span className="absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1.5 text-[10px] uppercase tracking-wide text-white backdrop-blur-sm">0{index+1} / Selected work</span></div>
-            <div className="flex items-center justify-between gap-4 p-5 sm:p-6"><div><h3 className="font-display text-xl font-bold sm:text-2xl">{project.title}</h3><p className="mt-1 text-xs text-white/55 sm:text-sm">{project.type}</p></div><ArrowRight className="text-[#c2f22e] transition-transform group-hover:translate-x-1" size={20}/></div>
-          </Link>)}</div>
-        </div>
-      </section>
+      <div id="work"><FanGallery title={<>Selected work,<br />made with intention</>} cards={projects} interval={4200} /></div>
 
       <section className="overflow-hidden py-12 sm:py-16"><div className="mx-auto max-w-5xl px-5 text-center sm:px-10"><p className="text-xs uppercase tracking-[.25em] text-white/45">Good work comes from good collaboration</p><h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">Ideas become <span className="text-[#c2f22e]">experiences.</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">A few of the teams and brands I&apos;ve partnered with across identity, campaigns, and digital design.</p></div><div className="mt-10 border-y border-white/10 bg-[#111] py-6"><div className="flex min-w-max animate-marquee items-center gap-12 px-6 font-display text-lg font-semibold text-white/70 sm:gap-20 sm:text-2xl">{["Sharpsell.ai","Filter Coffee Co.","Sugee","Connplex","Earthy Staples","Acelabs","Bharti Jewellers","Sharpsell.ai","Filter Coffee Co.","Sugee","Connplex","Earthy Staples","Acelabs","Bharti Jewellers"].map((name,index)=><span key={`${name}-${index}`} className="flex items-center gap-12 sm:gap-20"><span>{name}</span><i className="size-2 rounded-full bg-[#c2f22e]"/></span>)}</div></div></section>
 
